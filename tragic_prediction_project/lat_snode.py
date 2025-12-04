@@ -1,0 +1,19 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Đọc dữ liệu gốc
+path = "D:/Downloads/CDTN_KPDL/tragic_prediction_project/"
+df_train_raw = pd.read_csv(path + "train.csv")
+
+# Kiểm tra xem cột 'lat_snode' có tồn tại trong dữ liệu không
+if "lat_snode" not in df_train_raw.columns:
+    raise ValueError("Cột 'lat_snode' không tồn tại trong train.csv!")
+
+# Vẽ biểu đồ histogram
+plt.figure(figsize=(10, 6))
+plt.hist(df_train_raw['lat_snode'].dropna(), bins=30, color='skyblue', edgecolor='black')
+plt.title("Phân bố giá trị của lat_snode", fontsize=16)
+plt.xlabel("Giá trị lat_snode", fontsize=12)
+plt.ylabel("Tần suất", fontsize=12)
+plt.grid(True)
+plt.show()
